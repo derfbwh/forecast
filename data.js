@@ -11,7 +11,7 @@ const senateBaselineData = [
         stateName: "Maine",
         incumbent: "Susan Collins",
         party: "R",
-        demCandidate: "TBD Dem",
+        demCandidate: "Graham Platner",
         repCandidate: "Susan Collins",
         pvi: 2, // State lean D+2, but Collins is personally popular
         demPoll: 46.0,
