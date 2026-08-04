@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 US House & Senate Midterm Forecast Model</title>
-    
+    <title>2026 US House &amp; Senate Midterm Forecast Model</title>
+    <meta name="description" content="Interactive Monte Carlo forecast of the 2026 US House and Senate midterm elections, with correlated polling error, fundamentals blending and live poll ingestion.">
+    <meta name="color-scheme" content="dark">
+
     <!-- CDNs for Premium Graphics & Parsing -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
@@ -61,89 +63,107 @@
             <p class="tagline">Interactive Monte Carlo Simulator & Real-Time Polling Dashboard</p>
             <div class="live-badge">
                 <span class="live-pulse"></span>
-                <span id="countdownTimer">Loading Countdown...</span>
+                <span id="countdownTimer" role="timer" aria-live="off">Loading Countdown…</span>
             </div>
         </header>
+
+        <!-- Data provenance strip: how fresh is the polling actually driving this? -->
+        <div id="dataVintage" class="vintage-strip" hidden>
+            <span class="vintage-dot" id="vintageDot"></span>
+            <span id="vintageText">Checking polling feed…</span>
+        </div>
 
         <!-- Dynamic Generic Ballot Slider (Wave Adjuster) -->
         <div class="slider-container glass-panel mb-4">
             <div class="slider-header">
-                <span>Generic Congressional Ballot Adjustment</span>
-                <span id="genericSliderVal" class="slider-val">D +0.0%</span>
+                <label for="genericSlider">National environment — generic ballot margin (D−R)</label>
+                <span id="genericSliderVal" class="slider-val">D +0.0</span>
             </div>
-            <input type="range" id="genericSlider" class="interactive-slider" min="-5.0" max="5.0" step="0.1" value="0.0">
+            <input type="range" id="genericSlider" class="interactive-slider" min="-10.0" max="10.0" step="0.1" value="0.0"
+                   aria-describedby="sliderHelp" aria-valuetext="Even national environment">
             <div class="slider-labels">
-                <span>← Strong Republican Wave (-5.0%)</span>
-                <span>Neutral</span>
-                <span>Strong Democratic Wave (+5.0%) →</span>
+                <span>← Republican wave (R+10)</span>
+                <span>Even</span>
+                <span>Democratic wave (D+10) →</span>
             </div>
+            <p id="sliderHelp" class="slider-help">
+                Shifts every race by this many points of two-party margin, on top of the modelled polling error.
+                Ingesting a <code>generic</code> feed row sets this automatically.
+            </p>
         </div>
 
         <!-- Dashboard KPI Highlights Grid -->
         <div class="kpi-grid">
             <div class="kpi-card glass-panel">
                 <h3>Senate Win Probability</h3>
-                <div class="kpi-val" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="kpi-val kpi-versus">
                     <span id="senateDemProb" style="color:var(--color-dem);">0%</span>
-                    <span style="font-size:1rem; color:var(--text-muted);">vs</span>
+                    <span class="kpi-versus-sep">vs</span>
                     <span id="senateRepProb" style="color:var(--color-rep);">0%</span>
                 </div>
-                <div class="kpi-sub">51 seats required for Democratic majority</div>
+                <div class="kpi-sub">
+                    51 seats for a Democratic majority · 50–50 goes to the GOP on the VP tiebreak
+                    (<span id="senateTieChance">0%</span> chance of a tie)
+                </div>
             </div>
-            
+
             <div class="kpi-card glass-panel">
                 <h3>Projected Senate Seats</h3>
                 <div class="kpi-val">
                     <span id="senateDemSeats" style="color:var(--color-dem);">34</span>
                     <span style="font-size:1.2rem; color:var(--text-muted);">D</span>
-                    <span style="font-size:1.5rem; color:var(--text-muted); margin:0 6px;">-</span>
+                    <span style="font-size:1.5rem; color:var(--text-muted); margin:0 6px;">–</span>
                     <span id="senateRepSeats" style="color:var(--color-rep);">31</span>
                     <span style="font-size:1.2rem; color:var(--text-muted);">R</span>
                 </div>
-                <div class="kpi-sub">Includes 65 seats not up in 2026</div>
-            </div>
-            
-            <div class="kpi-card glass-panel">
-                <h3>Upset Odds Comparison</h3>
-                <div id="senateUpset" class="kpi-val" style="font-size:1.1rem; line-height:1.3; font-weight:600; min-height:50px; display:flex; align-items:center;">
-                    Analyzing...
+                <div class="kpi-sub">
+                    80% of simulations land between <span id="senateInterval" class="mono-col">–</span> Democratic seats
                 </div>
-                <div class="kpi-sub">Odds of minor party win in Senate</div>
+            </div>
+
+            <div class="kpi-card glass-panel">
+                <h3>Senate Tipping-Point Race</h3>
+                <div id="senateTippingPoint" class="kpi-val kpi-val-sm">Analyzing…</div>
+                <div class="kpi-sub">
+                    The seat most likely to sit exactly on the majority line ·
+                    upset odds are like <span id="senateUpset">…</span>
+                </div>
             </div>
 
             <div class="kpi-card glass-panel">
                 <h3>House Win Probability</h3>
-                <div class="kpi-val" style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="kpi-val kpi-versus">
                     <span id="houseDemProb" style="color:var(--color-dem);">0%</span>
-                    <span style="font-size:1rem; color:var(--text-muted);">vs</span>
+                    <span class="kpi-versus-sep">vs</span>
                     <span id="houseRepProb" style="color:var(--color-rep);">0%</span>
                 </div>
                 <div class="kpi-sub">
-                    Proj: <span id="houseDemSeats" style="color:var(--color-dem); font-weight:600;">200</span> D - 
-                    <span id="houseRepSeats" style="color:var(--color-rep); font-weight:600;">205</span> R (avg)
+                    Proj: <span id="houseDemSeats" style="color:var(--color-dem); font-weight:600;">200</span> D –
+                    <span id="houseRepSeats" style="color:var(--color-rep); font-weight:600;">205</span> R
+                    · 80% range <span id="houseInterval" class="mono-col">–</span> D
                 </div>
             </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <div class="tabs-nav">
-            <button class="tab-btn active" data-tab="tab-senate">
+        <div class="tabs-nav" role="tablist" aria-label="Forecast sections">
+            <button class="tab-btn active" data-tab="tab-senate" role="tab" aria-selected="true" aria-controls="tab-senate">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 Senate Forecast
             </button>
-            <button class="tab-btn" data-tab="tab-house">
+            <button class="tab-btn" data-tab="tab-house" role="tab" aria-selected="false" aria-controls="tab-house">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 House Forecast
             </button>
-            <button class="tab-btn" data-tab="tab-simulator">
+            <button class="tab-btn" data-tab="tab-simulator" role="tab" aria-selected="false" aria-controls="tab-simulator">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
                 Monte Carlo Simulator
             </button>
-            <button class="tab-btn" data-tab="tab-data">
+            <button class="tab-btn" data-tab="tab-data" role="tab" aria-selected="false" aria-controls="tab-data">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
                 Data Manager (APIs)
             </button>
-            <button class="tab-btn" data-tab="tab-keys">
+            <button class="tab-btn" data-tab="tab-keys" role="tab" aria-selected="false" aria-controls="tab-keys">
                 <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
                 13 Keys to 2026
             </button>
@@ -156,7 +176,7 @@
             <div class="left-col">
                 
                 <!-- TAB 1: SENATE FORECAST -->
-                <div id="tab-senate" class="tab-content">
+                <div id="tab-senate" class="tab-content" role="tabpanel" aria-label="Senate Forecast">
                     <div class="glass-panel mb-4">
                         <h2>US Senate active Battleground Map (2026)</h2>
                         <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">Hover for details, click on a highlighted state with a Class II election to open polling metrics drawer.</p>
@@ -295,6 +315,8 @@
                                         <th>PVI Lean</th>
                                         <th class="text-center">Dem Avg</th>
                                         <th class="text-center">Rep Avg</th>
+                                        <th class="text-center" title="Poll margin blended with fundamentals, in two-party points">Model Margin</th>
+                                        <th class="text-center" title="How often this seat lands exactly on the majority line">Tipping Pt.</th>
                                         <th>Simulated Outcome Rating</th>
                                     </tr>
                                 </thead>
@@ -307,7 +329,7 @@
                 </div>
 
                 <!-- TAB 2: HOUSE FORECAST -->
-                <div id="tab-house" class="tab-content hidden">
+                <div id="tab-house" class="tab-content hidden" role="tabpanel" aria-label="House Forecast">
                     <div class="glass-panel mb-4">
                         <div class="chamber-header">
                             <div class="chamber-title-block">
@@ -327,9 +349,9 @@
                         </div>
 
                         <!-- Double Chamber Progress Bar for House -->
-                        <div class="control-bar-container">
-                            <div id="houseProgressBar" class="control-bar dem" style="width: 50%;"></div>
-                            <div class="control-bar-container control-bar rep" style="width: 50%;"></div>
+                        <div class="control-bar-container" role="img" aria-label="House control probability" id="houseTabProgressBar-wrap">
+                            <div id="houseTabProgressBar" class="control-bar dem" style="width: 50%;"></div>
+                            <div id="houseTabProgressBarRep" class="control-bar rep" style="width: 50%;"></div>
                             <div class="control-bar-divider"></div>
                         </div>
                         <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center; margin-top:8px;">
@@ -348,6 +370,7 @@
                                         <th>PVI Lean</th>
                                         <th class="text-center">Dem Avg</th>
                                         <th class="text-center">Rep Avg</th>
+                                        <th class="text-center" title="Poll margin blended with fundamentals, in two-party points">Model Margin</th>
                                         <th>Win Rating</th>
                                     </tr>
                                 </thead>
@@ -360,35 +383,71 @@
                 </div>
 
                 <!-- TAB 3: MONTE CARLO SIMULATOR CHARTS -->
-                <div id="tab-simulator" class="tab-content hidden">
-                    <div class="glass-panel">
-                        <h2>Monte Carlo Frequency Curves (1,000 Runs)</h2>
-                        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:24px;">The charts below represent the probability distribution curve (the "bell curve") of seat outcomes. Shaded bars indicate when a party wins the majority in that chamber.</p>
-                        
+                <div id="tab-simulator" class="tab-content hidden" role="tabpanel" aria-label="Monte Carlo Simulator">
+                    <div class="glass-panel mb-4">
+                        <h2>Monte Carlo Frequency Curves (<span id="simCountLabel">20,000</span> Runs)</h2>
+                        <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:24px;">The charts below represent the probability distribution of seat outcomes. Bars are coloured by which party controls the chamber at that seat total; the axis range adapts to cover 99.5% of simulations, so nothing is hidden off-screen.</p>
+
                         <div class="sim-grid">
                             <!-- Senate Seats Curve -->
                             <div>
                                 <h3>Senate Seat Outcome Distribution</h3>
-                                <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:12px;">Y-axis shows simulation count. Amber bars show a 50-50 tie.</p>
+                                <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:12px;">Democratic seats won. Amber marks an exact 50–50 split.</p>
                                 <div style="height: 300px; position: relative;">
-                                    <canvas id="senateChart"></canvas>
+                                    <canvas id="senateChart" aria-label="Histogram of simulated Democratic Senate seat totals" role="img"></canvas>
                                 </div>
                             </div>
-                            
+
                             <!-- House Seats Curve -->
                             <div>
                                 <h3>House Seat Outcome Distribution</h3>
-                                <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:12px;">Y-axis shows simulation count. Blue is Dem majority, Red is Rep majority.</p>
+                                <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:12px;">Democratic seats won. Blue is a Democratic majority, red a Republican one.</p>
                                 <div style="height: 300px; position: relative;">
-                                    <canvas id="houseChart"></canvas>
+                                    <canvas id="houseChart" aria-label="Histogram of simulated Democratic House seat totals" role="img"></canvas>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model assumptions, surfaced rather than buried in the source -->
+                    <div class="glass-panel">
+                        <h2>What the model is doing right now</h2>
+                        <div class="assumption-grid" id="assumptionGrid">
+                            <div class="assumption">
+                                <div class="assumption-lbl">Days to election</div>
+                                <div class="assumption-val" id="asmDays">–</div>
+                            </div>
+                            <div class="assumption">
+                                <div class="assumption-lbl">Uncertainty multiplier</div>
+                                <div class="assumption-val" id="asmUncertainty">–</div>
+                                <div class="assumption-note">Scales every error term; 1.00 on election eve.</div>
+                            </div>
+                            <div class="assumption">
+                                <div class="assumption-lbl">Weight on polls vs. fundamentals</div>
+                                <div class="assumption-val" id="asmPollWeight">–</div>
+                                <div class="assumption-note">The remainder goes to PVI, incumbency and the midterm penalty.</div>
+                            </div>
+                            <div class="assumption">
+                                <div class="assumption-lbl">Midterm penalty applied</div>
+                                <div class="assumption-val" id="asmMidterm">–</div>
+                                <div class="assumption-note">Margin points credited to the party out of the White House.</div>
+                            </div>
+                            <div class="assumption">
+                                <div class="assumption-lbl">National error (1σ)</div>
+                                <div class="assumption-val" id="asmNational">–</div>
+                                <div class="assumption-note">Student-t, correlated across every race in the country.</div>
+                            </div>
+                            <div class="assumption">
+                                <div class="assumption-lbl">Senate / House race σ</div>
+                                <div class="assumption-val" id="asmLocal">–</div>
+                                <div class="assumption-note">Independent per-contest residual, on top of national and regional error.</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- TAB 4: DATA MANAGER (APIs & Polls) -->
-                <div id="tab-data" class="tab-content hidden">
+                <div id="tab-data" class="tab-content hidden" role="tabpanel" aria-label="Data Manager">
                     
                     <!-- CSV API Ingestion -->
                     <div class="glass-panel mb-4">
@@ -411,7 +470,12 @@
                                 <input type="url" id="apiUrlInput" style="flex:1;" value="" placeholder="https://yourdomain.com/2026-midterm-polls.csv">
                                 <button id="apiFetchBtn" class="btn-premium">Ingest Feed</button>
                             </div>
-                            <span style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Template feed structure relies on standard headers: <code>state, type, pct_dem, pct_rep</code></span>
+                            <span style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
+                                Expected headers: <code>state, type, pollster, pct_dem, pct_rep, date</code>.
+                                <code>type</code> is <code>senate</code>, <code>house</code> (use the district in <code>state</code>, e.g. <code>PA-07</code>)
+                                or <code>generic</code>, which drives the national slider. Ingesting replaces the previous
+                                feed rather than stacking on top of it, so re-running is safe.
+                            </span>
                         </div>
                     </div>
 
@@ -419,7 +483,10 @@
                     <div class="glass-panel mb-4">
                         <h2>Manual override poll Ingestor</h2>
                         <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">
-                            Add newly released poll results. They will be immediately blended (50/50) into that state's average and will trigger real-time Monte Carlo simulations to update the dashboard.
+                            Add newly released poll results. Entries are weighted by recency and blended into that
+                            race's average — a fresh poll moves it a long way, a months-old one barely at all — then
+                            the full Monte Carlo re-runs. Removing an override rebuilds the model from the baseline,
+                            so nothing is left behind.
                         </p>
                         
                         <form id="addPollForm">
@@ -494,7 +561,7 @@
                 </div>
 
                 <!-- TAB 5: 13 KEYS TO 2026 -->
-                <div id="tab-keys" class="tab-content hidden">
+                <div id="tab-keys" class="tab-content hidden" role="tabpanel" aria-label="13 Keys to 2026">
                     <div class="glass-panel">
                         <h2>Allan Lichtman's 13 Keys to the White House (Midterm Adaptation)</h2>
                         <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:20px;">
@@ -604,9 +671,9 @@
                     </div>
                     
                     <!-- Double-Chamber Progress bar (Win Probability) -->
-                    <div class="control-bar-container" style="margin-top:16px;">
+                    <div class="control-bar-container" style="margin-top:16px;" role="img" aria-label="Senate control probability">
                         <div id="senateProgressBar" class="control-bar dem" style="width: 50%;"></div>
-                        <div class="control-bar-container control-bar rep" style="width: 50%;"></div>
+                        <div id="senateProgressBarRep" class="control-bar rep" style="width: 50%;"></div>
                         <div class="control-bar-divider"></div>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:8px;">
@@ -631,9 +698,9 @@
                     </div>
                     
                     <!-- Double-Chamber Progress bar (Win Probability) -->
-                    <div class="control-bar-container" style="margin-top:16px;">
+                    <div class="control-bar-container" style="margin-top:16px;" role="img" aria-label="House control probability">
                         <div id="houseProgressBar" class="control-bar dem" style="width: 50%;"></div>
-                        <div class="control-bar-container control-bar rep" style="width: 50%;"></div>
+                        <div id="houseProgressBarRep" class="control-bar rep" style="width: 50%;"></div>
                         <div class="control-bar-divider"></div>
                     </div>
                     <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:8px;">
@@ -707,14 +774,8 @@
                 <div class="glass-panel text-center">
                     <h2>Key 2026 Battleground States</h2>
                     <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:16px;">Click on any key state to instantly focus and view its detailed metrics.</p>
-                    <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('ME').dispatchEvent(new Event('click'));">Maine (Collins)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('GA').dispatchEvent(new Event('click'));">Georgia (Ossoff)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('MI').dispatchEvent(new Event('click'));">Michigan (Open)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('NC').dispatchEvent(new Event('click'));">North Carolina (Open)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('TX').dispatchEvent(new Event('click'));">Texas (Cornyn)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('AK').dispatchEvent(new Event('click'));">Alaska (Sullivan)</button>
-                        <button class="tab-btn" style="padding: 6px 12px; font-size: 0.8rem;" onclick="document.getElementById('NH').dispatchEvent(new Event('click'));">New Hampshire (Open)</button>
+                    <div id="battlegroundLinks" class="battleground-links">
+                        <!-- Rendered from the active dataset by app.js -->
                     </div>
                 </div>
 
@@ -723,15 +784,19 @@
         </div>
 
         <!-- Footer / Credits -->
-        <table id="credits" style="scale:85%; border:none; margin: 40px auto 20px auto; max-width:800px; background:none;">
-            <tr style="background:none;">
-                <td style="border:none; text-align:center; color:var(--text-muted); font-size:0.85rem;">
-                    <i>Model last updated May 21, 2026 at 3:40 PM.</i><br><br>
-                    Incorporates baseline polling averages from RealClearPolitics, FiveThirtyEight archives, Decision Desk HQ, Cook PVI indices, and Allan Lichtman's historical modeling.<br>
-                    Created by Brian Hough & Antigravity IDE.
-                </td>
-            </tr>
-        </table>
+        <footer id="credits">
+            <p><i>Simulation run <span id="creditsRunTime">–</span> · newest poll in the active feed: <span id="creditsFeedDate">–</span></i></p>
+            <p>
+                Baseline polling averages from RealClearPolitics, FiveThirtyEight archives, Decision Desk HQ,
+                Cook PVI indices, and Allan Lichtman's historical modeling.
+            </p>
+            <p class="credits-caveat">
+                This is a personal modelling project, not a published forecast. Race baselines and candidate
+                fields are hand-maintained and drift out of date between refreshes — check the vintage strip
+                at the top before quoting any number.
+            </p>
+            <p>Created by Brian Hough &amp; Antigravity IDE.</p>
+        </footer>
 
     </div>
 

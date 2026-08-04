@@ -11,7 +11,7 @@ const senateBaselineData = [
         stateName: "Maine",
         incumbent: "Susan Collins",
         party: "R",
-        demCandidate: "Graham Platner",
+        demCandidate: "TBD Dem",
         repCandidate: "Susan Collins",
         pvi: 2, // State lean D+2, but Collins is personally popular
         demPoll: 46.0,
@@ -215,7 +215,7 @@ const senateBaselineData = [
         stateName: "Idaho",
         incumbent: "Jim Risch",
         party: "R",
-        demCandidate: "TBD Dem",
+        demCandidate: "David Roth",
         repCandidate: "Jim Risch",
         pvi: -18, // R+18
         demPoll: 28.0,
@@ -333,7 +333,7 @@ const senateBaselineData = [
     {
         state: "OK",
         stateName: "Oklahoma",
-        incumbent: "James Lankford",
+        incumbent: "Alan Armstrong",
         party: "R",
         demCandidate: "TBD Dem",
         repCandidate: "James Lankford",
@@ -429,22 +429,22 @@ const senateBaselineData = [
 ];
 
 const houseBaselineData = [
-    { district: "CA-13", incumbent: "John Duarte", party: "R", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
+    { district: "CA-13", incumbent: "Adam Gray", party: "D", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
     { district: "CA-22", incumbent: "David Valadao", party: "R", pvi: 5, demPoll: 48.0, repPoll: 47.0 },
-    { district: "CA-27", incumbent: "Mike Garcia", party: "R", pvi: 4, demPoll: 47.0, repPoll: 48.0 },
-    { district: "CA-45", incumbent: "Michelle Steel", party: "R", pvi: 2, demPoll: 47.0, repPoll: 48.0 },
-    { district: "NY-04", incumbent: "Anthony D'Esposito", party: "R", pvi: 5, demPoll: 49.0, repPoll: 46.0 },
+    { district: "CA-27", incumbent: "George Whitesides", party: "D", pvi: 4, demPoll: 47.0, repPoll: 48.0 },
+    { district: "CA-45", incumbent: "Derek Tran", party: "D", pvi: 2, demPoll: 47.0, repPoll: 48.0 },
+    { district: "NY-04", incumbent: "Laura Gillen", party: "D", pvi: 5, demPoll: 49.0, repPoll: 46.0 },
     { district: "NY-17", incumbent: "Mike Lawler", party: "R", pvi: 3, demPoll: 47.0, repPoll: 48.0 },
-    { district: "NY-19", incumbent: "Marc Molinaro", party: "R", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
-    { district: "OR-05", incumbent: "Lori Chavez-DeRemer", party: "R", pvi: 2, demPoll: 48.0, repPoll: 48.0 },
+    { district: "NY-19", incumbent: "Josh Riley", party: "D", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
+    { district: "OR-05", incumbent: "Janelle S. Bynum", party: "D", pvi: 2, demPoll: 48.0, repPoll: 48.0 },
     { district: "AZ-01", incumbent: "David Schweikert", party: "R", pvi: -2, demPoll: 47.0, repPoll: 48.0 },
     { district: "AZ-06", incumbent: "Juan Ciscomani", party: "R", pvi: -3, demPoll: 47.0, repPoll: 48.0 },
-    { district: "CO-08", incumbent: "Yadira Caraveo", party: "D", pvi: 0, demPoll: 48.0, repPoll: 48.0 },
-    { district: "MI-07", incumbent: "Open (Slotkin Seat)", party: "D", pvi: -2, demPoll: 47.0, repPoll: 47.0 },
-    { district: "MI-08", incumbent: "Dan Kildee", party: "D", pvi: -1, demPoll: 48.0, repPoll: 48.0 },
+    { district: "CO-08", incumbent: "Gabe Evans", party: "R", pvi: 0, demPoll: 48.0, repPoll: 48.0 },
+    { district: "MI-07", incumbent: "Open (Slotkin Seat)", party: "R", pvi: -2, demPoll: 47.0, repPoll: 47.0 },
+    { district: "MI-08", incumbent: "Kristen McDonald Rivet", party: "D", pvi: -1, demPoll: 48.0, repPoll: 48.0 },
     { district: "NC-01", incumbent: "Don Davis", party: "D", pvi: -1, demPoll: 48.0, repPoll: 48.0 },
-    { district: "PA-07", incumbent: "Susan Wild", party: "D", pvi: -2, demPoll: 48.0, repPoll: 48.0 },
-    { district: "PA-08", incumbent: "Matt Cartwright", party: "D", pvi: -4, demPoll: 48.0, repPoll: 49.0 },
+    { district: "PA-07", incumbent: "Ryan Mackenzie", party: "R", pvi: -2, demPoll: 48.0, repPoll: 48.0 },
+    { district: "PA-08", incumbent: "Robert P. Bresnahan, Jr.", party: "R", pvi: -4, demPoll: 48.0, repPoll: 49.0 },
     { district: "ME-02", incumbent: "Jared Golden", party: "D", pvi: -6, demPoll: 49.0, repPoll: 47.0 },
     { district: "WA-03", incumbent: "Marie Gluesenkamp Perez", party: "D", pvi: -5, demPoll: 48.0, repPoll: 48.0 },
     { district: "NM-02", incumbent: "Gabe Vasquez", party: "D", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
@@ -458,7 +458,7 @@ const houseBaselineData = [
     { district: "NE-02", incumbent: "Don Bacon", party: "R", pvi: 1, demPoll: 48.0, repPoll: 48.0 },
     { district: "WI-03", incumbent: "Derrick Van Orden", party: "R", pvi: -4, demPoll: 46.0, repPoll: 49.0 },
     { district: "TX-34", incumbent: "Vicente Gonzalez", party: "D", pvi: 9, demPoll: 50.0, repPoll: 46.0 },
-    { district: "AK-AL", incumbent: "Open (Peltola running Senate)", party: "D", pvi: -8, demPoll: 45.0, repPoll: 48.0 }
+    { district: "AK-AL", incumbent: "Open (Peltola running Senate)", party: "R", pvi: -8, demPoll: 45.0, repPoll: 48.0 }
 ];
 
 const upsetComparisons = [
@@ -470,7 +470,7 @@ const upsetComparisons = [
     { text: "rolling a 4, 5, or 6 on a single six-sided die", minProb: 48, maxProb: 52 },
     { text: "making a free throw in basketball if you are an average player", minProb: 65, maxProb: 75 },
     { text: "a seasoned professional golfer making a 3-foot putt", minProb: 95, maxProb: 99.5 },
-    { text: "the sun rising tomorrow (a absolute sure thing!)", minProb: 99.5, maxProb: 100 }
+    { text: "the sun rising tomorrow (an absolute sure thing!)", minProb: 99.5, maxProb: 100 }
 ];
 
 // Exporting to window object for access across modular vanilla JS files

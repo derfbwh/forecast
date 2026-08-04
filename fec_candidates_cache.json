@@ -1,0 +1,466 @@
+{
+  "races": {
+    "AL|D": {
+      "candidates": [
+        {
+          "name": "Kyle Sweetser",
+          "raw_name": "SWEETSER, KYLE",
+          "receipts": 166055.63,
+          "candidate_id": "S6AL00435"
+        },
+        {
+          "name": "Dakarai Larriett",
+          "raw_name": "LARRIETT, DAKARAI",
+          "receipts": 154254.02,
+          "candidate_id": "S6AL00427"
+        },
+        {
+          "name": "Everett Wess",
+          "raw_name": "WESS, EVERETT W",
+          "receipts": 83340.65,
+          "candidate_id": "S6AL00518"
+        },
+        {
+          "name": "Mark Wheeler, II",
+          "raw_name": "WHEELER, MARK SHANNON MR II",
+          "receipts": 17374.48,
+          "candidate_id": "S6AL00393"
+        }
+      ],
+      "filed_only_count": 3,
+      "fetched_at": "2026-08-04T14:47:37Z"
+    },
+    "AR|D": {
+      "candidates": [
+        {
+          "name": "Hallie Shoffner",
+          "raw_name": "SHOFFNER, HALLIE",
+          "receipts": 2269113.78,
+          "candidate_id": "S6AR00199"
+        },
+        {
+          "name": "Ethan Dunbar, Sr.",
+          "raw_name": "DUNBAR, ETHAN N SR.",
+          "receipts": 17461.7,
+          "candidate_id": "S6AR00173"
+        }
+      ],
+      "filed_only_count": 3,
+      "fetched_at": "2026-08-04T14:47:39Z"
+    },
+    "CO|R": {
+      "candidates": [
+        {
+          "name": "Janak Joshi",
+          "raw_name": "JOSHI, JANAK",
+          "receipts": 485987.2,
+          "candidate_id": "S6CO00440"
+        },
+        {
+          "name": "George Markert, V",
+          "raw_name": "MARKERT, GEORGE WASHINGTON MR V",
+          "receipts": 315360.14,
+          "candidate_id": "S6CO00424"
+        },
+        {
+          "name": "Mark Baisley",
+          "raw_name": "BAISLEY, MARK",
+          "receipts": 138597.47,
+          "candidate_id": "S6CO00507"
+        }
+      ],
+      "filed_only_count": 3,
+      "fetched_at": "2026-08-04T14:47:42Z"
+    },
+    "DE|R": {
+      "candidates": [
+        {
+          "name": "John Shulli",
+          "raw_name": "SHULLI, JOHN",
+          "receipts": 105295.38,
+          "candidate_id": "S6DE00198"
+        },
+        {
+          "name": "Michael Katz",
+          "raw_name": "KATZ, MICHAEL S DR.",
+          "receipts": 70152.0,
+          "candidate_id": "S6DE00206"
+        }
+      ],
+      "filed_only_count": 3,
+      "fetched_at": "2026-08-04T14:47:44Z"
+    },
+    "FL|D": {
+      "candidates": [
+        {
+          "name": "Joshua Weil",
+          "raw_name": "WEIL, JOSHUA JOSEPH",
+          "receipts": 15933478.15,
+          "candidate_id": "S6FL00756"
+        },
+        {
+          "name": "Alexander Vindman",
+          "raw_name": "VINDMAN, ALEXANDER",
+          "receipts": 14595387.39,
+          "candidate_id": "S6FL00855"
+        },
+        {
+          "name": "Hector Mujica",
+          "raw_name": "MUJICA, HECTOR DANIEL",
+          "receipts": 856667.26,
+          "candidate_id": "S6FL00806"
+        },
+        {
+          "name": "Alan Grayson",
+          "raw_name": "GRAYSON, ALAN MARK",
+          "receipts": 832018.1,
+          "candidate_id": "S2FL00581"
+        },
+        {
+          "name": "Angela Nixon",
+          "raw_name": "NIXON, ANGELA",
+          "receipts": 625119.49,
+          "candidate_id": "S6FL00830"
+        },
+        {
+          "name": "Joshua Weil",
+          "raw_name": "WEIL, JOSHUA",
+          "receipts": 36113.71,
+          "candidate_id": "S2FL00466"
+        },
+        {
+          "name": "Tamika Lyles",
+          "raw_name": "LYLES, TAMIKA MS",
+          "receipts": 23287.14,
+          "candidate_id": "S6FL00673"
+        },
+        {
+          "name": "Joey Atkins",
+          "raw_name": "ATKINS, JOEY MENDOZA",
+          "receipts": 9472.75,
+          "candidate_id": "S6FL00749"
+        },
+        {
+          "name": "Jennifer Jenkins",
+          "raw_name": "JENKINS, JENNIFER",
+          "receipts": 0,
+          "candidate_id": "S6FL00798"
+        }
+      ],
+      "filed_only_count": 7,
+      "fetched_at": "2026-08-04T14:47:51Z"
+    },
+    "GA|R": {
+      "candidates": [
+        {
+          "name": "Michael Collins, Jr.",
+          "raw_name": "COLLINS, MICHAEL A JR",
+          "receipts": 7409349.57,
+          "candidate_id": "S6GA00390"
+        },
+        {
+          "name": "Earl Carter",
+          "raw_name": "CARTER, EARL LEROY",
+          "receipts": 7300242.83,
+          "candidate_id": "S6GA00374"
+        },
+        {
+          "name": "Derek Dooley",
+          "raw_name": "DOOLEY, DEREK",
+          "receipts": 4725351.25,
+          "candidate_id": "S6GA00408"
+        },
+        {
+          "name": "John King",
+          "raw_name": "KING, JOHN",
+          "receipts": 563078.46,
+          "candidate_id": "S6GA00382"
+        },
+        {
+          "name": "Jonathan Mccolumn",
+          "raw_name": "MCCOLUMN, JONATHAN MR",
+          "receipts": 36143.79,
+          "candidate_id": "S2GA00282"
+        },
+        {
+          "name": "Reagan Box",
+          "raw_name": "BOX, REAGAN",
+          "receipts": 33606.11,
+          "candidate_id": "S6GA00267"
+        },
+        {
+          "name": "Christina Clement",
+          "raw_name": "CLEMENT, CHRISTINA LOREN REV DR TRUSTE",
+          "receipts": 0,
+          "candidate_id": "S6GA00366"
+        }
+      ],
+      "filed_only_count": 10,
+      "fetched_at": "2026-08-04T14:47:56Z"
+    },
+    "IA|D": {
+      "candidates": [
+        {
+          "name": "Joshua Turek",
+          "raw_name": "TUREK, JOSHUA",
+          "receipts": 6276526.9,
+          "candidate_id": "S6IA00298"
+        },
+        {
+          "name": "Nathan Sage",
+          "raw_name": "SAGE, NATHAN",
+          "receipts": 1433543.65,
+          "candidate_id": "S6IA00256"
+        },
+        {
+          "name": "Jackie Norris",
+          "raw_name": "NORRIS, JACKIE",
+          "receipts": 363563.01,
+          "candidate_id": "S6IA00280"
+        },
+        {
+          "name": "James Scholten",
+          "raw_name": "SCHOLTEN, JAMES",
+          "receipts": 213415.45,
+          "candidate_id": "S6IA00264"
+        },
+        {
+          "name": "Zach Wahls",
+          "raw_name": "WAHLS, ZACH P",
+          "receipts": 0,
+          "candidate_id": "S6IA00272"
+        }
+      ],
+      "filed_only_count": 1,
+      "fetched_at": "2026-08-04T14:48:01Z"
+    },
+    "IA|R": {
+      "candidates": [
+        {
+          "name": "Ashley Arenholz",
+          "raw_name": "ARENHOLZ, ASHLEY HINSON",
+          "receipts": 10217845.39,
+          "candidate_id": "S6IA00314"
+        },
+        {
+          "name": "Joni Ernst",
+          "raw_name": "ERNST, JONI K",
+          "receipts": 6959698.97,
+          "candidate_id": "S4IA00129"
+        },
+        {
+          "name": "James Carlin",
+          "raw_name": "CARLIN, JAMES",
+          "receipts": 494420.13,
+          "candidate_id": "S6IA00249"
+        }
+      ],
+      "filed_only_count": 2,
+      "fetched_at": "2026-08-04T14:48:03Z"
+    },
+    "ID|D": {
+      "candidates": [
+        {
+          "name": "David Roth",
+          "raw_name": "ROTH, DAVID JORDAN",
+          "receipts": 8641.66,
+          "candidate_id": "S6ID00138"
+        }
+      ],
+      "filed_only_count": 1,
+      "fetched_at": "2026-08-04T14:48:05Z"
+    },
+    "IL|R": {
+      "candidates": [
+        {
+          "name": "Don Tracy",
+          "raw_name": "TRACY, DON",
+          "receipts": 2459889.83,
+          "candidate_id": "S6IL00615"
+        },
+        {
+          "name": "Jeannie Evans",
+          "raw_name": "EVANS, JEANNIE",
+          "receipts": 1308510.17,
+          "candidate_id": "S6IL00672"
+        },
+        {
+          "name": "Casimer Chlebek",
+          "raw_name": "CHLEBEK, CASIMER MR.",
+          "receipts": 202000.0,
+          "candidate_id": "S6IL00466"
+        },
+        {
+          "name": "John Goodman",
+          "raw_name": "GOODMAN, JOHN",
+          "receipts": 28555.42,
+          "candidate_id": "S6IL00425"
+        },
+        {
+          "name": "Pamela Long",
+          "raw_name": "LONG, PAMELA",
+          "receipts": 24715.06,
+          "candidate_id": "S6IL00540"
+        },
+        {
+          "name": "R Capparelli",
+          "raw_name": "CAPPARELLI, R CARY",
+          "receipts": 13471.89,
+          "candidate_id": "S6IL00490"
+        },
+        {
+          "name": "Douglas Bennett",
+          "raw_name": "BENNETT, DOUGLAS",
+          "receipts": 13000.0,
+          "candidate_id": "S6IL00391"
+        }
+      ],
+      "filed_only_count": 5,
+      "fetched_at": "2026-08-04T14:48:10Z"
+    },
+    "KS|D": {
+      "candidates": [
+        {
+          "name": "Adam Hamilton",
+          "raw_name": "HAMILTON, ADAM",
+          "receipts": 4169077.81,
+          "candidate_id": "S6KS00312"
+        },
+        {
+          "name": "Sandy Spidel Neumann",
+          "raw_name": "SPIDEL NEUMANN, SANDY",
+          "receipts": 410526.7,
+          "candidate_id": "S6KS00262"
+        },
+        {
+          "name": "Patrick Schmidt",
+          "raw_name": "SCHMIDT, PATRICK",
+          "receipts": 256046.18,
+          "candidate_id": "S6KS00288"
+        },
+        {
+          "name": "Erik Murray",
+          "raw_name": "MURRAY, ERIK",
+          "receipts": 212503.11,
+          "candidate_id": "S6KS00270"
+        },
+        {
+          "name": "Christy Davis",
+          "raw_name": "DAVIS, CHRISTY",
+          "receipts": 194388.26,
+          "candidate_id": "S6KS00247"
+        },
+        {
+          "name": "Noah Taylor",
+          "raw_name": "TAYLOR, NOAH",
+          "receipts": 161737.65,
+          "candidate_id": "S6KS00296"
+        },
+        {
+          "name": "Jason Hart",
+          "raw_name": "HART, JASON",
+          "receipts": 51403.07,
+          "candidate_id": "S6KS00304"
+        },
+        {
+          "name": "Kevin Latz",
+          "raw_name": "LATZ, KEVIN",
+          "receipts": 39879.92,
+          "candidate_id": "S6KS00320"
+        },
+        {
+          "name": "Lois Parelkar",
+          "raw_name": "PARELKAR, LOIS ANNE ELIZABETH LEA",
+          "receipts": 32725.05,
+          "candidate_id": "S6KS00239"
+        }
+      ],
+      "filed_only_count": 1,
+      "fetched_at": "2026-08-04T14:48:17Z"
+    },
+    "KY|D": {
+      "candidates": [
+        {
+          "name": "Amy Mcgrath",
+          "raw_name": "MCGRATH, AMY",
+          "receipts": 2373624.84,
+          "candidate_id": "S0KY00339"
+        },
+        {
+          "name": "Charles Booker",
+          "raw_name": "BOOKER, CHARLES",
+          "receipts": 1099509.09,
+          "candidate_id": "S6KY00385"
+        },
+        {
+          "name": "Dale Romans",
+          "raw_name": "ROMANS, DALE",
+          "receipts": 838359.99,
+          "candidate_id": "S6KY00369"
+        },
+        {
+          "name": "Joel Willett",
+          "raw_name": "WILLETT, JOEL",
+          "receipts": 350036.01,
+          "candidate_id": "S6KY00336"
+        },
+        {
+          "name": "Pamela Stevenson",
+          "raw_name": "STEVENSON, PAMELA",
+          "receipts": 311392.24,
+          "candidate_id": "S6KY00211"
+        },
+        {
+          "name": "Logan Forsythe",
+          "raw_name": "FORSYTHE, LOGAN",
+          "receipts": 46938.03,
+          "candidate_id": "S6KY00328"
+        }
+      ],
+      "filed_only_count": 2,
+      "fetched_at": "2026-08-04T14:48:22Z"
+    },
+    "LA|D": {
+      "candidates": [
+        {
+          "name": "Jamie Davis",
+          "raw_name": "DAVIS, JAMIE",
+          "receipts": 1983548.38,
+          "candidate_id": "S6LA00615"
+        },
+        {
+          "name": "Gary Crockett",
+          "raw_name": "CROCKETT, GARY",
+          "receipts": 350000.0,
+          "candidate_id": "S6LA00680"
+        },
+        {
+          "name": "Nicholas Albares",
+          "raw_name": "ALBARES, NICHOLAS S.",
+          "receipts": 143283.64,
+          "candidate_id": "S6LA00706"
+        }
+      ],
+      "filed_only_count": 4,
+      "fetched_at": "2026-08-04T14:48:25Z"
+    },
+    "MA|R": {
+      "candidates": [
+        {
+          "name": "John Deaton",
+          "raw_name": "DEATON, JOHN",
+          "receipts": 1498561.16,
+          "candidate_id": "S6MA00304"
+        },
+        {
+          "name": "Nathan Bech",
+          "raw_name": "BECH, NATHAN ALEXANDER",
+          "receipts": 80010.0,
+          "candidate_id": "S6MA00270"
+        }
+      ],
+      "filed_only_count": 1,
+      "fetched_at": "2026-08-04T14:48:27Z"
+    }
+  }
+}
